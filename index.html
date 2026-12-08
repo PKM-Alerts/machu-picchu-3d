@@ -55,15 +55,21 @@
     </div>
   </div>
 
-  <div id="status-bar">Loading Three.js...</div>
+  <div id="status-bar">Loading local Three.js files...</div>
 
-  <script src="https://cloudflare.com"></script>
-  <script src="https://jsdelivr.net"></script>
-  <script src="https://jsdelivr.net"></script>
+  <script src="./three.min.js"></script>
+  <script src="./OrbitControls.js"></script>
+  <script src="./GLTFLoader.js"></script>
 
   <script>
     (function () {
       var statusBar = document.getElementById('status-bar');
+
+      if (typeof THREE === 'undefined') {
+        statusBar.style.color = '#ff9b9b';
+        statusBar.textContent = 'Missing ./three.min.js in repo root.';
+        return;
+      }
 
       var scene = new THREE.Scene();
       scene.background = new THREE.Color(0x1b222c);
@@ -135,8 +141,8 @@
       waterGroup.add(canal);
       selectable.push(canal);
 
-      // Load local relative .glb right from the same GitHub folder
-      statusBar.textContent = 'Downloading Machu Picchu 3D scan...';
+      // Load local .glb from same repo folder
+      statusBar.textContent = 'Loading Machu Picchu 3D scan...';
       var gltfLoader = new THREE.GLTFLoader();
       gltfLoader.load(
         './machu_picchu_site.glb',
@@ -227,4 +233,3 @@
 
         var hits = raycaster.intersectObjects(selectable).filter(function (h) { return isVisible(h.object); });
         if (selectedMesh) selectedMesh.material.emissive.setHex(0x000000);
-
